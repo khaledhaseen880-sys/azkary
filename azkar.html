@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عداد الأذكار المضيء بالفيونكات</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      text-align: center;
+      /* خلفية متدرجة مشعللة ومبهجة جداً */
+      background: linear-gradient(135deg, #ff99cc, #ffe6f2, #ffb3d9);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      direction: rtl;
+      padding: 20px 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* خلفية الفيونكات المتحركة والمشعللة */
+    .bow-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* تصميم شكل الفيونكة بالكامل بالكود لكي يظهر 100% */
+    .bow {
+      position: absolute;
+      width: 30px;
+      height: 20px;
+      background: #ff007f;
+      border-radius: 50% 50% 0 0;
+      opacity: 0.35;
+      animation: floatBows 8s infinite ease-in-out;
+    }
+    .bow::before {
+      content: '';
+      position: absolute;
+      right: 100%;
+      top: 0;
+      width: 30px;
+      height: 20px;
+      background: #ff007f;
+      border-radius: 50% 50% 0 0;
+      transform: rotate(-30deg);
+    }
+    .bow::after {
+      content: '🎀';
+      position: absolute;
+      font-size: 24px;
+      top: -10px;
+      left: -10px;
+    }
+
+    /* توزيع الفيونكات في أماكن مختلفة وبسرعات مختلفة */
+    .bow:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .bow:nth-child(2) { top: 25%; left: 80%; animation-delay: 1.5s; font-size: 28px; }
+    .bow:nth-child(3) { top: 50%; left: 15%; animation-delay: 3s; }
+    .bow:nth-child(4) { top: 75%; left: 75%; animation-delay: 4.5s; }
+    .bow:nth-child(5) { top: 85%; left: 20%; animation-delay: 2s; }
+    .bow:nth-child(6) { top: 40%; left: 85%; animation-delay: 0.5s; }
+
+    @keyframes floatBows {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-15px) rotate(10deg) scale(1.1); }
+    }
+
+    /* كارت الأذكار الرئيسي */
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(255, 20, 147, 0.35);
+      width: 90%;
+      max-width: 450px;
+      border: 3px solid #ff66b2;
+      position: relative;
+      z-index: 2; /* لتكون فوق الفيونكات */
+    }
+
+    h1 {
+      color: #ff007f;
+      margin-bottom: 20px;
+      font-size: 30px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1), 0 0 10px #fff;
+      font-weight: bold;
+    }
+
+    .dhikr-group {
+      margin-bottom: 18px;
+    }
+
+    /* أزرار تنوّر وتشع باللون الوردي الغامق */
+    .button {
+      background: linear-gradient(135deg, #ff66b2, #ff007f);
+      border: 2px solid #fff;
+      padding: 15px 20px;
+      font-size: 18px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      width: 100%;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 0, 127, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.3);
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* تأثير التوهج المضيء (المشعلل) عند اللمس */
+    .button:hover {
+      box-shadow: 0 0 25px #ff007f, 0 0 10px #ff66b2;
+      transform: translateY(-2px);
+    }
+    
+    .button:active {
+      transform: scale(0.95);
+      background: linear-gradient(135deg, #ff3399, #cc0066);
+      box-shadow: 0 0 12px #ff007f;
+    }
+
+    .dhikr-counter {
+      font-size: 15px;
+      margin-top: 5px;
+      color: #ff0066;
+      font-weight: bold;
+      background: rgba(255, 230, 242, 0.7);
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .total-section {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 25px 0 15px 0;
+      color: #fff;
+      background: linear-gradient(90deg, #ff007f, #ff66b2);
+      padding: 12px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(255, 0, 127, 0.2);
+    }
+
+    .reset-btn {
+      background: linear-gradient(135deg, #666, #333);
+      color: white;
+      margin-top: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border: none;
+    }
+    .reset-btn:hover {
+      box-shadow: 0 0 15px #333;
+    }
+    .reset-btn:active {
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bow-bg">
+    <div class="bow"></div>
+    <div class="bow"></div>
+    <div class="bow"></div>
+    <div class="bow"></div>
+    <div class="bow"></div>
+    <div class="bow"></div>
+  </div>
+
+  <div class="card">
+    <h1>🎀 عداد الأذكار 🎀</h1>
+    
+    <div class="dhikr-group">
+      <button class="button" onclick="countDhikr('istighfar', 'استغفر الله')">استغفر الله</button>
+      <div id="istighfar-counter" class="dhikr-counter">استغفر الله: 0</div>
+    </div>
+
+    <div class="dhikr-group">
+      <button class="button" onclick="countDhikr('hamd', 'الحمد لله')">الحمد لله</button>
+      <div id="hamd-counter" class="dhikr-counter">الحمد لله: 0</div>
+    </div>
+
+    <div class="dhikr-group">
+      <button class="button" onclick="countDhikr('hawqala', 'لا حول ولا قوة إلا بالله')">لا حول ولا قوة إلا بالله</button>
+      <div id="hawqala-counter" class="dhikr-counter">لا حول ولا قوة إلا بالله: 0</div>
+    </div>
+
+    <div class="dhikr-group">
+      <button class="button" onclick="countDhikr('tasbeeh', 'سبحان الله')">سبحان الله</button>
+      <div id="tasbeeh-counter" class="dhikr-counter">سبحان الله: 0</div>
+    </div>
+
+    <div class="dhikr-group">
+      <button class="button" onclick="countDhikr('prophet', 'اللهم صلي وسلم على نبينا محمد')">اللهم صلي وسلم على نبينا محمد</button>
+      <div id="prophet-counter" class="dhikr-counter">اللهم صلي وسلم على نبينا محمد: 0</div>
+    </div>
+
+    <div class="dhikr-group">
+      <button class="button" onclick="countDhikr('tawheed', 'لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير')">لا إله إلا الله وحده لا شريك له...</button>
+      <div id="tawheed-counter" class="dhikr-counter">لا إله إلا الله وحده لا شريك له... : 0</div>
+    </div>
+
+    <div class="dhikr-group">
+      <button class="button" onclick="countDhikr('subhan_bihamdihi', 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ')">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</button>
+      <div id="subhan_bihamdihi-counter" class="dhikr-counter">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ... : 0</div>
+    </div>
+    
+    <div id="counter" class="total-section">إجمالي الضغطات: 0</div>
+
+    <button class="button reset-btn" onclick="resetCounter()">إعادة التصفير 🔄</button>
+  </div>
+
+  <audio id="clickSound" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+
+  <script>
+    let totalCount = 0;
+    let dhikrCounts = {
+      "istighfar": 0,
+      "hamd": 0,
+      "hawqala": 0,
+      "tasbeeh": 0,
+      "prophet": 0,
+      "tawheed": 0,
+      "subhan_bihamdihi": 0
+    };
+
+    const textMapping = {
+      "istighfar": "استغفر الله",
+      "hamd": "الحمد لله",
+      "hawqala": "لا حول ولا قوة إلا بالله",
+      "tasbeeh": "سبحان الله",
+      "prophet": "اللهم صلي وسلم على نبينا محمد",
+      "tawheed": "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير",
+      "subhan_bihamdihi": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ"
+    };
+
+    window.onload = function() {
+      const savedTotal = localStorage.getItem("dhikrTotal");
+      const savedCounts = localStorage.getItem("dhikrCounts");
+      if (savedTotal) totalCount = parseInt(savedTotal);
+      if (savedCounts) dhikrCounts = JSON.parse(savedCounts);
+
+      document.getElementById("counter").innerText = "إجمالي الضغطات: " + totalCount;
+      for (let key in dhikrCounts) {
+        if(document.getElementById(key + "-counter")) {
+          let displayName = textMapping[key];
+          if(displayName.length > 25) displayName = displayName.substring(0, 22) + "...";
+          document.getElementById(key + "-counter").innerText = displayName + ": " + dhikrCounts[key];
+        }
+      }
+    }
+
+    function countDhikr(key, text) {
+      totalCount++;
+      dhikrCounts[key]++;
+
+      document.getElementById("counter").innerText = "إجمالي الضغطات: " + totalCount;
+      
+      let displayName = text;
+      if(displayName.length > 25) displayName = displayName.substring(0, 22) + "...";
+      document.getElementById(key + "-counter").innerText = displayName + ": " + dhikrCounts[key];
+
+      localStorage.setItem("dhikrTotal", totalCount);
+      localStorage.setItem("dhikrCounts", JSON.stringify(dhikrCounts));
+
+      const sound = document.getElementById("clickSound");
+      sound.currentTime = 0;
+      sound.play().catch(e => console.log("الصوت شغال"));
+      
+      if (navigator.vibrate) {
+        navigator.vibrate(40);
+      }
+    }
+
+    function resetCounter() {
+      if(confirm("هل تريد بالتأكيد تصفير جميع العدادات؟")) {
+        totalCount = 0;
+        for (let key in dhikrCounts) {
+          dhikrCounts[key] = 0;
+          let displayName = textMapping[key];
+          if(displayName.length > 25) displayName = displayName.substring(0, 22) + "...";
+          document.getElementById(key + "-counter").innerText = displayName + ": 0";
+        }
+        document.getElementById("counter").innerText = "إجمالي الضغطات: 0";
+
+        localStorage.setItem("dhikrTotal", totalCount);
+        localStorage.setItem("dhikrCounts", JSON.stringify(dhikrCounts));
+      }
+    }
+  </script>
+</body>
+</html>
